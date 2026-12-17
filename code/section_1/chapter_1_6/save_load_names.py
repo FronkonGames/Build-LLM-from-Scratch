@@ -1,5 +1,5 @@
 # Quest 1.6: Load Game Names from Disk Safely
-# Practice with file I/O, exceptions, and JSON
+# Practice with file I/O, exceptions, and JSON 🎮
 
 import json
 from pathlib import Path
@@ -28,7 +28,7 @@ class GameNameDatabase:
     def _load(self) -> None:
         """Load names from the database file."""
         if not self.db_path.exists():
-            print(f"[I] Database not found at {self.db_path}")
+            print(f"📁 Database not found at {self.db_path}")
             print("   Creating new database...")
             self._create_default()
             return
@@ -36,24 +36,25 @@ class GameNameDatabase:
         try:
             content = self.db_path.read_text(encoding="utf-8")
             self.names = json.loads(content)
-            print(f"[I] Loaded {len(self.names)} names from {self.db_path}")
+            print(f"✅ Loaded {len(self.names)} names from {self.db_path}")
         except json.JSONDecodeError as e:
-            print(f"[!] Error: Database file is corrupted!")
+            print(f"❌ Error: Database file is corrupted!")
             print(f"   Details: {e}")
             self._create_backup()
             self._create_default()
         except Exception as e:
-            print(f"[!] Unexpected error loading database: {e}")
+            print(f"❌ Unexpected error loading database: {e}")
             self.names = []
     
     def _save(self) -> bool:
         """Save names to the database file."""
         try:
             content = json.dumps(self.names, indent=2, ensure_ascii=False)
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)  # create the folder if needed
             self.db_path.write_text(content, encoding="utf-8")
             return True
         except IOError as e:
-            print(f"[!] Error saving database: {e}")
+            print(f"❌ Error saving database: {e}")
             return False
     
     def _create_default(self) -> None:
@@ -79,7 +80,7 @@ class GameNameDatabase:
             }
         ]
         self._save()
-        print(f"[I] Created default database with {len(self.names)} names")
+        print(f"✅ Created default database with {len(self.names)} names")
     
     def _create_backup(self) -> None:
         """Create a backup of the current database file."""
@@ -87,9 +88,9 @@ class GameNameDatabase:
             backup_path = self.db_path.with_suffix(".backup.json")
             try:
                 backup_path.write_bytes(self.db_path.read_bytes())
-                print(f"[I] Backup created at {backup_path}")
+                print(f"📦 Backup created at {backup_path}")
             except IOError as e:
-                print(f"[W] Could not create backup: {e}")
+                print(f"⚠️ Could not create backup: {e}")
     
     def add_name(self, full_name: str) -> dict:
         """
@@ -114,7 +115,7 @@ class GameNameDatabase:
         self.names.append(name)
         
         if self._save():
-            print(f"[I] Added name #{new_id}: {full_name}")
+            print(f"✅ Added name #{new_id}: {full_name}")
         
         return name
     
@@ -132,10 +133,10 @@ class GameNameDatabase:
             if name["id"] == name_id:
                 removed = self.names.pop(i)
                 self._save()
-                print(f"[I] Removed name #{name_id}: {removed['full_name']}")
+                print(f"🗑️ Removed name #{name_id}: {removed['full_name']}")
                 return True
         
-        print(f"[!] Name #{name_id} not found")
+        print(f"❌ Name #{name_id} not found")
         return False
     
     def search(self, keyword: str) -> list[dict]:
@@ -179,7 +180,7 @@ class GameNameDatabase:
     def display_all(self) -> None:
         """Display all names in a formatted table."""
         print(f"\n{'═' * 60}")
-        print(f"  [I] GAME NAMES DATABASE ({len(self.names)} names)")
+        print(f"  📚 GAME NAMES DATABASE ({len(self.names)} names)")
         print(f"{'═' * 60}")
         
         for name in self.names:
@@ -203,13 +204,13 @@ def load_text_file(filepath: str) -> list[str]:
     try:
         with open(filepath, "r", encoding="utf-8") as f:
             lines = [line.strip() for line in f.readlines() if line.strip()]
-            print(f"[I] Loaded {len(lines)} lines from {filepath}")
+            print(f"✅ Loaded {len(lines)} lines from {filepath}")
             return lines
     except FileNotFoundError:
-        print(f"[!] File not found: {filepath}")
+        print(f"❌ File not found: {filepath}")
         return []
     except IOError as e:
-        print(f"[!] Error reading file: {e}")
+        print(f"❌ Error reading file: {e}")
         return []
 
 
@@ -225,12 +226,13 @@ def save_text_file(filepath: str, lines: list[str]) -> bool:
         True if successful, False otherwise.
     """
     try:
+        Path(filepath).parent.mkdir(parents=True, exist_ok=True)  # create the folder if needed
         with open(filepath, "w", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
-        print(f"[I] Saved {len(lines)} lines to {filepath}")
+        print(f"✅ Saved {len(lines)} lines to {filepath}")
         return True
     except IOError as e:
-        print(f"[!] Error writing file: {e}")
+        print(f"❌ Error writing file: {e}")
         return False
 
 
@@ -238,7 +240,7 @@ def save_text_file(filepath: str, lines: list[str]) -> bool:
 
 if __name__ == "__main__":
     print("=" * 60)
-    print("         [I] FILE I/O & DATABASE DEMO")
+    print("         💾 FILE I/O & DATABASE DEMO v0.7")
     print("=" * 60)
     print()
     
@@ -250,11 +252,11 @@ if __name__ == "__main__":
     db.display_all()
     
     # Add a new name
-    print("\n[I] Adding new name...")
+    print("\n📝 Adding new name...")
     db.add_name("Hollow Knight")
     
     # Search for names
-    print("\n[I] Searching for 'dark'...")
+    print("\n🔍 Searching for 'dark'...")
     results = db.search("dark")
     for name in results:
         print(f"   Found: {name['full_name']}")
@@ -262,7 +264,7 @@ if __name__ == "__main__":
         print("   No matches found")
     
     # Show statistics
-    print("\n[I] Database Stats:")
+    print("\n📊 Database Stats:")
     stats = db.get_stats()
     print(f"   Total Names: {stats['total_names']}")
     print(f"   Avg Length: {stats['avg_name_length']} chars")
@@ -270,7 +272,7 @@ if __name__ == "__main__":
     
     # Text file demo
     print("\n" + "=" * 60)
-    print("         [I] TEXT FILE DEMO")
+    print("         📄 TEXT FILE DEMO")
     print("=" * 60)
     
     text_file = "code/python_basics/names.txt"
@@ -288,11 +290,11 @@ if __name__ == "__main__":
         save_text_file(text_file, default_lines)
         lines = load_text_file(text_file)
     
-    print("\n[I] Names from text file:")
+    print("\n📋 Names from text file:")
     for i, line in enumerate(lines, 1):
         print(f"   {i}. {line}")
     
     print()
     print("=" * 60)
-    print("[I] Quest 1.6 Complete! +70 XP")
+    print("🏆 Quest 1.6 Complete! +70 XP")
     print("=" * 60)

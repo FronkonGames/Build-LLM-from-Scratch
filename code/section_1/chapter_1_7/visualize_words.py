@@ -1,13 +1,29 @@
 # Quest 1.7: Visualize Word Frequencies
-# Practice with NumPy, Matplotlib, and tqdm
+# Practice with NumPy, Matplotlib, and tqdm 🎮
 
 # NOTE: Run 'uv pip install numpy matplotlib tqdm' first!
+#   uv run python visualize_words.py          # saves the three charts as PNG files
+#   uv run python visualize_words.py --show   # ...and also opens each one in a window
+
+import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
 from collections import Counter
 from tqdm import tqdm
 import time
+
+
+SHOW_WINDOWS = "--show" in sys.argv  # windows block the script until you close them
+
+
+def finish_chart(filename: str) -> None:
+    """Save the current chart to a PNG file, and show it only if asked."""
+    plt.savefig(filename, dpi=120)
+    print(f"   💾 Saved {filename}")
+    if SHOW_WINDOWS:
+        plt.show()
+    plt.close()
 
 
 def analyze_text(texts: list[str], show_progress: bool = True) -> dict:
@@ -94,7 +110,7 @@ def plot_word_frequencies(analysis: dict, top_n: int = 15, color: str = "steelbl
                  str(count), va='center', fontsize=9)
     
     plt.tight_layout()
-    plt.show()
+    finish_chart("word_frequencies.png")
 
 
 def plot_length_distribution(analysis: dict) -> None:
@@ -129,7 +145,7 @@ def plot_length_distribution(analysis: dict) -> None:
     plt.legend()
     
     plt.tight_layout()
-    plt.show()
+    finish_chart("length_distribution.png")
 
 
 def plot_vocabulary_coverage(analysis: dict) -> None:
@@ -167,7 +183,7 @@ def plot_vocabulary_coverage(analysis: dict) -> None:
     plt.grid(True, alpha=0.3)
     
     plt.tight_layout()
-    plt.show()
+    finish_chart("vocabulary_coverage.png")
 
 
 # ===== SAMPLE DATA =====
@@ -188,16 +204,6 @@ SAMPLE_GAME_NAMES = [
     "Bulwark Command",
     "Shockdrop Arena",
     "Arcana Deck Duelist",
-    "Shadowfall: The Last Stand",
-    "Eclipse Rift: Trials",
-    "Pulse Arena: Prologue",
-    "Blink of Fate: Legacy",
-    "Quantum Nexus: Origin",
-    "Chronos Path: Genesis",
-    "Echoes of the Void: Revelation",
-    "Starlight Rift: Origins",
-    "Nebula Nexus: Legacy",
-    "Galactic Rift Stories",
 ]
 
 
@@ -205,7 +211,7 @@ SAMPLE_GAME_NAMES = [
 
 if __name__ == "__main__":
     print("=" * 60)
-    print("         [I] WORD FREQUENCY VISUALIZER")
+    print("         📊 WORD FREQUENCY VISUALIZER v1.7")
     print("=" * 60)
     print()
     
@@ -214,13 +220,13 @@ if __name__ == "__main__":
     analysis = analyze_text(SAMPLE_GAME_NAMES)
     
     # Display statistics
-    print("\n[I] Analysis Results:")
+    print("\n📈 Analysis Results:")
     print(f"   Total Words: {analysis['total_words']}")
     print(f"   Unique Words: {analysis['unique_words']}")
     print(f"   Vocabulary Richness: {analysis['unique_words']/analysis['total_words']:.2%}")
     print()
     
-    print("[I] Text Length Statistics:")
+    print("📏 Text Length Statistics:")
     stats = analysis["stats"]
     print(f"   Mean: {stats['mean_length']:.1f} words")
     print(f"   Median: {stats['median_length']:.1f} words")
@@ -228,7 +234,7 @@ if __name__ == "__main__":
     print(f"   Range: {stats['min_length']} - {stats['max_length']} words")
     print()
     
-    print("[I] Top 10 Words:")
+    print("🔝 Top 10 Words:")
     for word, count in analysis["top_words"][:10]:
         bar = "█" * (count * 2)
         print(f"   {word:15} {bar} ({count})")
@@ -236,20 +242,20 @@ if __name__ == "__main__":
     
     # Generate visualizations
     print("Generating visualizations...")
-    print("(Close each chart window to see the next one)")
+    print("(Add --show to open each chart in a window; close it to see the next one)")
     print()
     
     # Show charts one at a time
-    print("[I] Chart 1: Word Frequencies")
+    print("📊 Chart 1: Word Frequencies")
     plot_word_frequencies(analysis, top_n=15, color='coral')
     
-    print("[I] Chart 2: Text Length Distribution")
+    print("📊 Chart 2: Text Length Distribution")
     plot_length_distribution(analysis)
     
-    print("[I] Chart 3: Vocabulary Coverage")
+    print("📊 Chart 3: Vocabulary Coverage")
     plot_vocabulary_coverage(analysis)
     
     print()
     print("=" * 60)
-    print("[I] Quest 1.7 Complete! +80 XP")
+    print("🏆 Quest 1.7 Complete! +80 XP")
     print("=" * 60)

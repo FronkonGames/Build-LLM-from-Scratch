@@ -9,7 +9,7 @@ import torch.nn as nn
 import matplotlib.pyplot as plt
 
 
-# ---- From-scratch autograd engine (Chapter 1b.2) ----
+# ---- From-scratch autograd engine (Chapter 2.2) ----
 
 class Value:
     def __init__(self, data, children=(), local_grads=()):

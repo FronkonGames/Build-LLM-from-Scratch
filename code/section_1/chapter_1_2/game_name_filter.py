@@ -1,5 +1,5 @@
 # Quest 1.2: Filter "Good" and "Bad" Game Names
-# Practice with control flow, conditions, and loops
+# Practice with control flow, conditions, and loops 🎮
 
 # ===== GAME NAME CONFIGURATION =====
 
@@ -12,7 +12,7 @@ has_alliteration = game_name.split()[0][0].lower() == game_name.split()[-1][0].l
 # ===== ANALYSIS SIMULATION =====
 
 print("=" * 50)
-print("     [I] AI NAME QUALITY CONTROL")
+print("     🔍 AI NAME QUALITY CONTROL")
 print("=" * 50)
 print()
 print(f"Analyzing: '{game_name}'")
@@ -37,37 +37,41 @@ print()
 # Multiple conditions using and/or
 is_too_long = name_length > 30
 is_too_short = name_length < 5
+
+# any(...) is True if at least one value from the generator is True
+# Here, if any of !@#$% appears in the name.
 has_special_chars = any(c in game_name for c in "!@#$%")
+
 is_memorable = name_length <= 20 and is_catchy
 
-print("[I] Analysis Results:")
-print(f"   Length:           {'[W] Too long' if is_too_long else '[W] Too short' if is_too_short else '[I] Good'}")
-print(f"   Catchy:           {'[I] Yes' if is_catchy else '[!] No'}")
-print(f"   Alliteration:     {'[I] Yes' if has_alliteration else '[!] No'}")
-print(f"   Has Numbers:      {'[W] Yes' if has_numbers else '[I] No'}")
+print("📊 Analysis Results:")
+print(f"   Length:           {'⚠️ Too long' if is_too_long else '⚠️ Too short' if is_too_short else '✅ Good'}")
+print(f"   Catchy:           {'✅ Yes' if is_catchy else '❌ No'}")
+print(f"   Alliteration:     {'✅ Yes' if has_alliteration else '❌ No'}")
+print(f"   Has Numbers:      {'⚠️ Yes' if has_numbers else '✅ No'}")
 print()
 
 # Main verdict using if/elif/else chain
-print("[I] VERDICT: ", end="")
+print("🎯 VERDICT: ", end="")
 
 if is_too_long:
-    print("[!] TOO LONG")
+    print("❌ TOO LONG")
     print("   Gamers won't remember this name!")
     verdict_score = 3
 elif has_numbers:
-    print("[W] HAS NUMBERS")
+    print("⚠️ HAS NUMBERS")
     print("   Might be confused with a sequel.")
     verdict_score = 5
 elif is_memorable and has_alliteration:
-    print("[I] CATCHY GEM!")
+    print("🌟 CATCHY GEM!")
     print("   Short, memorable, and fun to say!")
     verdict_score = 10
 elif is_memorable:
-    print("[I] SOLID NAME")
+    print("✅ SOLID NAME")
     print("   Good length and catchiness.")
     verdict_score = 8
 else:
-    print("[I] NEEDS WORK")
+    print("🤔 NEEDS WORK")
     print("   Try something shorter or more distinctive.")
     verdict_score = 6
 
@@ -75,14 +79,14 @@ print()
 
 # ===== SCORE VISUALIZATION =====
 
-print(f"[I] Name Score: {verdict_score}/10")
-print(f"   [{'*' * verdict_score}{'o' * (10 - verdict_score)}]")
+print(f"📈 Name Score: {verdict_score}/10")
+print(f"   [{'★' * verdict_score}{'☆' * (10 - verdict_score)}]")
 print()
 
 # ===== BATCH ANALYSIS EXAMPLE =====
 
 print("=" * 50)
-print("     [I] BATCH ANALYSIS MODE")
+print("     📋 BATCH ANALYSIS MODE")
 print("=" * 50)
 
 # A list of game names to analyze
@@ -106,11 +110,11 @@ for name in game_names:
     name_len = len(name)
     
     if min_length <= name_len <= max_length:
-        print(f"   [I] '{name}' ({name_len} chars)")
+        print(f"   ✅ '{name}' ({name_len} chars)")
         passed += 1
     else:
         reason = "Too short!" if name_len < min_length else "Too long!"
-        print(f"   [!] '{name}' ({name_len} chars) - {reason}")
+        print(f"   ❌ '{name}' ({name_len} chars) - {reason}")
         failed += 1
 
 print()
@@ -118,5 +122,5 @@ print(f"Results: {passed} passed, {failed} failed")
 print(f"Pass rate: {(passed / len(game_names)) * 100:.0f}%")
 print()
 print("=" * 50)
-print("[I] Quest 1.2 Complete! +30 XP")
+print("🏆 Quest 1.2 Complete! +30 XP")
 print("=" * 50)

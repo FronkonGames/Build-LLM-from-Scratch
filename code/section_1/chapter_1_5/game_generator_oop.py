@@ -1,5 +1,5 @@
 # Quest 1.5: Create a GameNameGenerator Class
-# Practice with classes, objects, and methods
+# Practice with classes, objects, and methods 🎮
 
 import random
 from datetime import datetime
@@ -115,7 +115,7 @@ class GameNameGenerator:
     def display_name(self, name_entry: dict) -> None:
         """Display a formatted game name."""
         print(f"╔{'═' * 50}╗")
-        print(f"║ [I] GAME NAME #{name_entry['id']:<38}║")
+        print(f"║ 🎮 GAME NAME #{name_entry['id']:<38}║")
         print(f"╠{'═' * 50}╣")
         print(f"║ Full Name: {name_entry['full_name'][:36]:<36}║")
         print(f"║ Length:    {name_entry['length']} characters{'':<29}║")
@@ -159,7 +159,7 @@ class GameNameGenerator:
         for name_entry in self.history:
             if name_entry["id"] == name_id:
                 name_entry["rating"] = rating
-                name_entry["rating_display"] = "*" * rating + "o" * (5 - rating)
+                name_entry["rating_display"] = "★" * rating + "☆" * (5 - rating)
                 return True
         
         return False
@@ -167,7 +167,7 @@ class GameNameGenerator:
     def show_stats(self) -> None:
         """Display generator statistics."""
         stats = self.stats
-        print(f"\n[I] Generator Statistics:")
+        print(f"\n📊 Generator Statistics:")
         print(f"   Author: {stats['author']}")
         print(f"   Version: {stats['version']}")
         print(f"   Specialty: {stats['specialty']}")
@@ -179,7 +179,7 @@ class GameNameGenerator:
 
 if __name__ == "__main__":
     print("=" * 54)
-    print("         [I] GAME NAME GENERATOR")
+    print("         🎮 GAME NAME GENERATOR v0.6")
     print("=" * 54)
     print()
     
@@ -217,7 +217,7 @@ if __name__ == "__main__":
     my_gen.rate_name(2, 5)
     
     # Show history
-    print("[I] Recent Names:")
+    print("📜 Recent Names:")
     for name_entry in my_gen.get_history(limit=3):
         rating = name_entry.get("rating_display", "Not rated")
         print(f"   #{name_entry['id']}: {name_entry['full_name']} - {rating}")
@@ -228,5 +228,5 @@ if __name__ == "__main__":
     print()
     
     print("=" * 54)
-    print("[I] Quest 1.5 Complete! +60 XP")
+    print("🏆 Quest 1.5 Complete! +60 XP")
     print("=" * 54)

@@ -1,5 +1,5 @@
 # Quest 1.4: Turn Messy Code into Clean Utilities
-# Practice with functions, parameters, and return values
+# Practice with functions, parameters, and return values 🎮
 
 import random
 
@@ -76,7 +76,7 @@ def calculate_damage(base: int, multiplier: float = 1.0, is_critical: bool = Fal
     damage = base * multiplier
     if is_critical:
         damage *= 2.0
-        print("   [!!] CRITICAL HIT!")
+        print("   💥 CRITICAL HIT!")
     return int(damage)
 
 
@@ -90,7 +90,7 @@ def format_stats(**stats) -> str:
     Returns:
         A formatted multi-line string.
     """
-    lines = ["[I] Character Stats:"]
+    lines = ["📊 Character Stats:"]
     for stat_name, value in stats.items():
         # Convert snake_case to Title Case
         display_name = stat_name.replace("_", " ").title()
@@ -119,7 +119,7 @@ def find_item(inventory: list[dict], item_name: str) -> dict | None:
 
 if __name__ == "__main__":
     print("=" * 50)
-    print("         [I] UTILITY FUNCTIONS DEMO")
+    print("         🧰 UTILITY FUNCTIONS DEMO v0.5")
     print("=" * 50)
     print()
     
@@ -136,14 +136,14 @@ if __name__ == "__main__":
         ("Deluxe Edition", 89.99)
     ]
     
-    print("[I] Budget Check ($50 limit):")
+    print("💰 Budget Check ($50 limit):")
     for name, price in games:
-        status = "[!] Too Expensive" if is_too_expensive(price) else "[I] Affordable"
+        status = "❌ Too Expensive" if is_too_expensive(price) else "✅ Affordable"
         print(f"   {name}: ${price:.2f} → {status}")
     print()
     
     # Test calculate_discount
-    print("[I] Sale Prices (25% off):")
+    print("🏷️ Sale Prices (25% off):")
     for name, price in games:
         if price > 0:
             sale_price = calculate_discount(price, 25)
@@ -151,7 +151,7 @@ if __name__ == "__main__":
     print()
     
     # Test roll_dice
-    print("[I] Dice Rolls:")
+    print("🎲 Dice Rolls:")
     print(f"   1d6: {roll_dice()}")
     rolls = roll_dice(6, 3)
     print(f"   3d6: {rolls} = {sum(rolls)}")
@@ -159,7 +159,7 @@ if __name__ == "__main__":
     print()
     
     # Test calculate_damage
-    print("[I] Combat Calculations:")
+    print("⚔️ Combat Calculations:")
     print(f"   Base Attack (10): {calculate_damage(10)}")
     print(f"   Power Attack (10 x 1.5): {calculate_damage(10, 1.5)}")
     print(f"   Critical Strike (10): {calculate_damage(10, 1.0, True)}")
@@ -181,7 +181,7 @@ if __name__ == "__main__":
         {"name": "Potion", "healing": 25, "value": 15}
     ]
     
-    print("[I] Inventory Search:")
+    print("🎒 Inventory Search:")
     search_items = ["Sword", "Armor", "potion"]  # Note: "potion" is lowercase
     for item_name in search_items:
         found = find_item(inventory, item_name)
@@ -192,5 +192,5 @@ if __name__ == "__main__":
     print()
     
     print("=" * 50)
-    print("[I] Quest 1.4 Complete! +50 XP")
+    print("🏆 Quest 1.4 Complete! +50 XP")
     print("=" * 50)
