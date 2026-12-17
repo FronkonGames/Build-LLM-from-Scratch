@@ -1,31 +1,32 @@
 <p align="center"><img src="media/title.png"/></p>
 
 <p align="center">
-<img src="media/cover.jpg" width="320" alt="Book cover: a girl skateboarding down an ink brushstroke shaped like a loss curve"/>
-</p>
-
-<p align="center">
-<b>Learn AI by building one.</b><br>
-A book by Martin Bustos Roman.<br><br>
+A book by Martin Bustos Roman.<br>
 <!-- AMAZON_URL --><b>Buy on Amazon: coming soon</b><!-- /AMAZON_URL -->
 </p>
-
----
-
-This is the companion repository of *Build an LLM from Scratch (The Fun Way)*. The chapters live in the book. Everything the book tells you to run lives here: every quest, solved and commented, plus a few scripts that let you skip ahead.
-
-The book starts with an empty Python file and zero programming knowledge, and ends with **Blurb**: a small GPT-style language model, trained on 132,000 real Steam games, that invents video games that don't exist. A name and the short description you'd read on its store page. No black boxes, no paid APIs, no wall of math. You write the neuron, the gradient, the tokenizer and the attention layer yourself, and only then let PyTorch do the heavy lifting.
+<br>
+This is the companion repository of 'Build an LLM from Scratch (The Fun Way)'.
+<br><br>
+The chapters live in the book. Everything the book tells you to run lives here: every quest, solved and commented, plus a few scripts that let you skip ahead.
+<br><br>
+The book starts with an empty Python file and zero programming knowledge, and ends with **Blurb**: a small GPT-style language model, trained on 132,000 real Steam games, that invents video games that don't exist.
+<br><br>
+A name and the short description you'd read on its store page. No black boxes, no paid APIs, no wall of math. You write the neuron, the gradient, the tokenizer and the attention layer yourself, and only then let PyTorch do the heavy lifting.
 
 ## What you'll build
 
 Here are five games the 5.8 million parameter Blurb wrote at the end of Chapter 4.4, unedited:
 
 ```text
-The Fussy Heir -- | a short psychological horror game with a mysterious atmosphere. your objective is to find your way out of the house and uncover the secrets of the mysterious 'bussy heir'.
-My First Love: Alex And The Bureauca | alex, a young man who is summoned to a bureaucratic island to find his missing sister.
-Alexander | alexander is a sci-fi rpg with elements of rpg and sci-fi combat.
-Pawslinger | pawslinger is a relaxing game where you create the perfect pawslinging pawsling with your own hands.
-Dirty And Mystery Solitaire | a unique and relaxing 3rd person adventure game
+"The Fussy Heir". A short psychological horror game with a mysterious atmosphere. your objective is to find your way out of the house and uncover the secrets of the mysterious 'bussy heir'.
+
+"My First Love: Alex And The Bureauca". Alex, a young man who is summoned to a bureaucratic island to find his missing sister.
+
+"Alexander". Alexander is a sci-fi rpg with elements of rpg and sci-fi combat.
+
+"Pawslinger". A relaxing game where you create the perfect pawslinging with your own hands.
+
+"Dirty And Mystery Solitaire". A unique and relaxing 3rd person adventure game.
 ```
 
 "Pawslinger" is not a word. Blurb built it from tokens, then wrote a description that treats it like a real brand. By the end of the book you'll know exactly why it does that, and why "Bureauca" got cut in half.
@@ -34,35 +35,9 @@ Dirty And Mystery Solitaire | a unique and relaxing 3rd person adventure game
 - **The dataset:** the Steam Games Dataset, 155,369 games. [huggingface.co/datasets/FronkonGames/steam-games-dataset](https://huggingface.co/datasets/FronkonGames/steam-games-dataset)
 - **The trained model:** <!-- HF_MODEL_URL -->on Hugging Face soon<!-- /HF_MODEL_URL -->
 
-## The path
-
-```mermaid
-flowchart LR
-    A["Python<br/>from zero"] --> B["A neural network<br/>by hand"]
-    B --> C["Data and<br/>tokens"]
-    C --> D["Attention and<br/>the transformer"]
-    D --> E["Train Blurb"]
-    E --> F["Make it speak,<br/>judge it, ship it"]
-    F --> G["How the big<br/>models work"]
-```
-
-And what Blurb looks like inside, once you've built it:
-
-```mermaid
-flowchart LR
-    T["Steam text"] --> K["BPE tokenizer<br/>4,000 tokens"]
-    K --> E["Token +<br/>position embeddings"]
-    E --> B["6 transformer blocks<br/>attention + MLP"]
-    B --> H["Output head"]
-    H --> P["Next-token<br/>probabilities"]
-    P -->|sample, repeat| K
-```
-
 <p align="center"><img src="media/training_loss.png" width="560" alt="Blurb's training and validation loss over 15,000 steps"/></p>
 
 ## Contents
-
-<p align="center"><img src="media/chapters.jpg" alt="The chapter covers, from 1.0 to 7.2"/></p>
 
 Every chapter ends with a quest. Its solution is in `code/section_N/chapter_N_M/`, named after the file the quest asks you to create.
 
@@ -215,20 +190,23 @@ artifacts/
 
 ## FAQ
 
-**I don't have a GPU.** You don't need one. Every chapter runs on a laptop, and Blurb's laptop configuration trains in about twenty minutes. The GPU only lets you train the bigger version, and quicker.
+#### **I don't have a GPU.**
+You don't need one. Every chapter runs on a laptop, and Blurb's laptop configuration trains in about twenty minutes. The GPU only lets you train the bigger version, and quicker.
 
-**`tokenizers` throws `AttributeError: ... has no attribute 'token_to_id'`.** You have version 1.0 or newer, which rewrote the API this book uses. `uv sync` installs a 0.x version; if you install by hand, use `uv pip install "tokenizers<1"`.
+#### **`tokenizers` throws `AttributeError: ... has no attribute 'token_to_id'`.** 
+You have version 1.0 or newer, which rewrote the API this book uses. `uv sync` installs a 0.x version; if you install by hand, use `uv pip install "tokenizers<1"`.
 
-**Will Blurb write something inappropriate?** It can. The dataset is the Steam store as it is, and adult games weren't filtered out (Steam moderates its own store). Chapter 3.2 warns about it, and the Bluesky bot filters its posts.
+#### **Will Blurb write something inappropriate?**
+It can. The dataset is the Steam store as it is, and adult games weren't filtered out (Steam moderates its own store). Chapter 3.2 warns about it, and the Bluesky bot filters its posts.
 
-**Blurb wrote a game that already exists.** Small models memorize, especially short, common names. The Bluesky bot in Chapter 5.4 checks every name against the real list before it posts.
+#### **Blurb wrote a game that already exists.**
+Small models memorize, especially short, common names. The Bluesky bot in Chapter 5.4 checks every name against the real list before it posts.
 
-**Where is the dataset?** Only on [Hugging Face](https://huggingface.co/datasets/FronkonGames/steam-games-dataset). It's about 1 GB, too big for GitHub. `prepare_games.py` downloads it for you, or follow Chapter 3.2.
+#### **Where is the dataset?**
+Only on [Hugging Face](https://huggingface.co/datasets/FronkonGames/steam-games-dataset). It's about 1 GB, too big for GitHub. `prepare_games.py` downloads it for you, or follow Chapter 3.2.
 
 ## License and credits
 
 The code in this repository is MIT licensed: see [LICENSE](LICENSE). Copyright (c) 2026 Martin Bustos Roman, Fronkon Games.
 
 Written by Martin Bustos Roman ([Fronkon Games](https://github.com/FronkonGames)). The Steam text in the dataset belongs to each game's publisher.
-
-The book stands on the shoulders of Andrej Karpathy's [microGPT](https://karpathy.github.io/2026/02/12/microgpt/), Sebastian Raschka's [LLMs from Scratch](https://github.com/rasbt/LLMs-from-scratch) and Stanford's [CS336](https://cs336.stanford.edu/).
