@@ -30,7 +30,7 @@ Here are five games the 5.8 million parameter Blurb wrote at the end of Chapter 
 
 "Pawslinger" is not a word. Blurb built it from tokens, then wrote a description that treats it like a real brand. By the end of the book you'll know exactly why it does that, and why "Bureauca" got cut in half.
 
-- **Blurb on Bluesky:** one new game a day, picked and filtered by the script from Chapter 5.4. [@blurb.llm.bsky.social](https://bsky.app/profile/blurb.llm.bsky.social)
+- **Blurb on Bluesky:** one new game a day, picked and filtered by the script from Chapter 5.4. [@blurb.llm.bsky.social](https://bsky.app/profile/blurb-llm.bsky.social)
 - **The dataset:** the Steam Games Dataset, 155,369 games. [huggingface.co/datasets/FronkonGames/steam-games-dataset](https://huggingface.co/datasets/FronkonGames/steam-games-dataset)
 - **The trained model:** <!-- HF_MODEL_URL -->on Hugging Face soon<!-- /HF_MODEL_URL -->
 
