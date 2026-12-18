@@ -1,11 +1,10 @@
 <p align="center"><img src="media/title.png"/></p>
 
-<p align="center">
-A book by Martin Bustos Roman.<br>
-<b>Buy on Amazon: [hardcover](https://www.amazon.com/dp/B0HWQ6F7HR) [paperback](https://www.amazon.com/dp/B0HWNC2FH8)</b>
-</p>
+A book by Martin Bustos Roman. <b>Buy on Amazon: [hardcover](https://www.amazon.com/dp/B0HWQ6F7HR) | [paperback](https://www.amazon.com/dp/B0HWNC2FH8)</b>
+
 <br>
 This is the companion repository of 'Build an LLM from Scratch (The Fun Way)'.
+
 <br><br>
 The chapters live in the book. Everything the book tells you to run lives here: every quest, solved and commented, plus a few scripts that let you skip ahead.
 <br><br>
