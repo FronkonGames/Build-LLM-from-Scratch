@@ -2,14 +2,14 @@
 
 <p align="center">
 A book by Martin Bustos Roman.<br>
-<!-- AMAZON_URL --><b>Buy on Amazon: coming soon</b><!-- /AMAZON_URL -->
+<b>Buy on Amazon: [hardcover](https://www.amazon.com/dp/B0HWQ6F7HR) [paperback](https://www.amazon.com/dp/B0HWNC2FH8)</b>
 </p>
 <br>
 This is the companion repository of 'Build an LLM from Scratch (The Fun Way)'.
 <br><br>
 The chapters live in the book. Everything the book tells you to run lives here: every quest, solved and commented, plus a few scripts that let you skip ahead.
 <br><br>
-The book starts with an empty Python file and zero programming knowledge, and ends with **Blurb**: a small GPT-style language model, trained on 132,000 real Steam games, that invents video games that don't exist.
+The book starts with an empty Python file and zero programming knowledge, and ends with <b>Blurb</b>: a small GPT-style language model, trained on 132,000 real Steam games, that invents video games that don't exist.
 <br><br>
 A name and the short description you'd read on its store page. No black boxes, no paid APIs, no wall of math. You write the neuron, the gradient, the tokenizer and the attention layer yourself, and only then let PyTorch do the heavy lifting.
 
